@@ -1,0 +1,53 @@
+import {spawn} from 'node:child_process';
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const profile=process.cwd()+'\\work\\edge-'+Date.now();
+const browser=spawn('C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',['--headless=new','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-sync','--disable-extensions','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
+let id=0,socket;
+const timeout=setTimeout(()=>{browser.kill();process.exit(2)},240000);
+try{
+ for(let n=0;n<120&&!fs.existsSync(profile+'/DevToolsActivePort');n++)await wait(200);
+ const port=fs.readFileSync(profile+'/DevToolsActivePort','utf8').split('\n')[0].trim();
+ let tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ socket=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await new Promise(resolve=>socket.onopen=resolve);
+ let calls={};socket.onmessage=e=>{let m=JSON.parse(e.data);if(calls[m.id])calls[m.id](m.result)};
+ const call=(method,params={})=>new Promise(resolve=>{calls[++id]=resolve;socket.send(JSON.stringify({id,method,params}))});
+ const js=async expression=>{let o=await call('Runtime.evaluate',{expression,returnByValue:true});if(o.exceptionDetails)throw Error(o.exceptionDetails.exception.description);return o.result.value};
+ await call('Page.enable');
+ await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:fs.readFileSync('work/panel-url.txt','utf8').trim()});
+ const ready=async()=>{await wait(400);for(let i=0;i<40;i++){if(await js('!!document.querySelector("#app button")'))return;await wait(200)}throw Error(await js('document.body.innerText'))};
+ await ready();
+ fs.writeFileSync('work/coach.png',Buffer.from((await call('Page.captureScreenshot')).data,'base64'));
+
+ const act=async(k)=>{await js("document.querySelector('[data-act=\""+k+"\"]').click();true");for(let i=0;i<600;i++){if(await js('!busy'))return;await wait(200)}throw Error('timeout')};
+ await js("window.confirm=()=>true;window.alert=x=>console.error(x);pick.value='q08'");
+ await act('draw');assert.equal(await js('box.id'),'q08');
+ await act('hint');assert.equal(await js('box.hints.length'),1);
+ await act('check');assert.equal(await js("app.innerText.includes('缺少成果')"),true);
+ await act('giveup');await act('exam');
+ for(let i=0;i<3;i++)await act('giveup');
+ assert.equal(await js("app.innerText.includes('模拟考　0')"),true);
+ await call('Page.navigate',{url:pathToFileURL(process.cwd()+'/game/index.html').href});
+ await ready();
+ await js("window.confirm=()=>true;window.alert=console.error;window.hit=k=>document.querySelector('[data-a=\"'+k+'\"]').click();hit('lab');hit('one:q08');hit('autograde');true");
+ const waitGraded=async()=>{for(let i=0;i<650;i++){if(await js('!p.run.list[p.run.i].pending'))return;await wait(170)}throw Error('check timed out')};
+ await waitGraded();
+ assert.equal(await js("p.verified.q08?.passed"),false,await js('app.innerText'));
+ await js("hit('lab');hit('one:q11');hit('autograde');true");
+ await waitGraded();
+ assert.equal(await js("p.verified.q11?.passed&&p.run.list[0].ok"),true,await js('app.innerText'));
+ fs.writeFileSync('work/bridge.png',Buffer.from((await call('Page.captureScreenshot')).data,'base64'));
+ await js("hit('next');hit('report');true");
+ assert.equal(await js("validProgress(JSON.parse(JSON.stringify({app:'arc-coach-v2',progress:p}))).verified.q11.passed"),true);
+ assert.equal(await js("Array.from({length:100},()=>draw()).every(ids=>ids.length===20&&new Set(ids.map(id=>db[id].topic)).size===20&&new Set(ids.map(id=>db[id].chapter)).size===9)"),true);
+ await js("hit('home');hit('smart');true");
+ assert.equal(await js("p.run.list.length"),8);
+ console.log('PASS two live file -> ArcPy checks, save backup, 100 exam draws and smart review');
+ await call('Page.navigate',{url:fs.readFileSync('work/panel-url.txt','utf8').trim()});await ready();
+ await act('quit');
+ console.log('PASS live panel: draw, hint, check missing, give up, exam, quit')
+}finally{clearTimeout(timeout);if(socket?.readyState===1)socket.send(JSON.stringify({id:++id,method:'Browser.close'}));else browser.kill();socket?.close()}

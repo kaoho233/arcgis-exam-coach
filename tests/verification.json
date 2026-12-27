@@ -1,0 +1,714 @@
+[
+  {
+    "changedExpectation": {
+      "diff": [
+        "lab.gdb/Land/Quality \u00b7 \u5bb9\u5dee \u5e94\u4e3a -111\uff0c\u5b9e\u9645 0.001"
+      ], 
+      "score": 0, 
+      "id": "q01", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c lab.gdb/Land/Quality", 
+        "\u7f3a\u5c11\u6210\u679c lab.gdb/err_line", 
+        "\u7f3a\u5c11\u6210\u679c lab.gdb/err_point", 
+        "\u7f3a\u5c11\u6210\u679c lab.gdb/err_poly"
+      ], 
+      "score": 0, 
+      "id": "q01", 
+      "passed": false
+    }, 
+    "id": "q01", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q01", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "lab.gdb/CityMosaic \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 18"
+      ], 
+      "score": 0, 
+      "id": "q02", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c lab.gdb/CityMosaic"
+      ], 
+      "score": 0, 
+      "id": "q02", 
+      "passed": false
+    }, 
+    "id": "q02", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q02", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "nad83.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 25"
+      ], 
+      "score": 0, 
+      "id": "q03", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c nad83.shp"
+      ], 
+      "score": 0, 
+      "id": "q03", 
+      "passed": false
+    }, 
+    "id": "q03", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q03", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "ring.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 1"
+      ], 
+      "score": 0, 
+      "id": "q04", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c ring.shp"
+      ], 
+      "score": 0, 
+      "id": "q04", 
+      "passed": false
+    }, 
+    "id": "q04", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q04", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "both.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 23"
+      ], 
+      "score": 0, 
+      "id": "q05", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c both.shp"
+      ], 
+      "score": 0, 
+      "id": "q05", 
+      "passed": false
+    }, 
+    "id": "q05", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q05", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "outside.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 9"
+      ], 
+      "score": 0, 
+      "id": "q06", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c outside.shp"
+      ], 
+      "score": 0, 
+      "id": "q06", 
+      "passed": false
+    }, 
+    "id": "q06", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q06", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "allzone.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 50"
+      ], 
+      "score": 0, 
+      "id": "q07", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c allzone.shp"
+      ], 
+      "score": 0, 
+      "id": "q07", 
+      "passed": false
+    }, 
+    "id": "q07", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q07", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "slope.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 486"
+      ], 
+      "score": 0, 
+      "id": "q08", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c slope.tif"
+      ], 
+      "score": 0, 
+      "id": "q08", 
+      "passed": false
+    }, 
+    "id": "q08", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q08", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "aspect.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 486"
+      ], 
+      "score": 0, 
+      "id": "q09", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c aspect.tif"
+      ], 
+      "score": 0, 
+      "id": "q09", 
+      "passed": false
+    }, 
+    "id": "q09", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q09", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "hill.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 486"
+      ], 
+      "score": 0, 
+      "id": "q10", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c hill.tif"
+      ], 
+      "score": 0, 
+      "id": "q10", 
+      "passed": false
+    }, 
+    "id": "q10", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q10", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "volume.txt \u00b7 \u4f53\u79ef \u5e94\u4e3a -111\uff0c\u5b9e\u9645 1311884968.32"
+      ], 
+      "score": 0, 
+      "id": "q11", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c volume.txt"
+      ], 
+      "score": 0, 
+      "id": "q11", 
+      "passed": false
+    }, 
+    "id": "q11", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q11", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "view.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 249"
+      ], 
+      "score": 0, 
+      "id": "q12", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c view.tif"
+      ], 
+      "score": 0, 
+      "id": "q12", 
+      "passed": false
+    }, 
+    "id": "q12", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q12", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "height.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 249"
+      ], 
+      "score": 0, 
+      "id": "q13", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c height.tif", 
+        "\u7f3a\u5c11\u6210\u679c tin_new"
+      ], 
+      "score": 0, 
+      "id": "q13", 
+      "passed": false
+    }, 
+    "id": "q13", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q13", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "grid.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 389"
+      ], 
+      "score": 0, 
+      "id": "q14", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c grid.tif"
+      ], 
+      "score": 0, 
+      "id": "q14", 
+      "passed": false
+    }, 
+    "id": "q14", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q14", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "mask.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 365"
+      ], 
+      "score": 0, 
+      "id": "q15", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c mask.tif"
+      ], 
+      "score": 0, 
+      "id": "q15", 
+      "passed": false
+    }, 
+    "id": "q15", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q15", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "lab.gdb/\u6c34\u7cfb \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 3"
+      ], 
+      "score": 0, 
+      "id": "q16", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c lab.gdb/\u6c34\u7cfb", 
+        "\u7f3a\u5c11\u6210\u679c lab.gdb/\u884c\u653f\u533a\u5212"
+      ], 
+      "score": 0, 
+      "id": "q16", 
+      "passed": false
+    }, 
+    "id": "q16", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q16", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "near.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 51"
+      ], 
+      "score": 0, 
+      "id": "q17", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c near.shp", 
+        "\u7f3a\u5c11\u6210\u679c stations.shp"
+      ], 
+      "score": 0, 
+      "id": "q17", 
+      "passed": false
+    }, 
+    "id": "q17", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q17", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "acc.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 486"
+      ], 
+      "score": 0, 
+      "id": "q18", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c acc.tif", 
+        "\u7f3a\u5c11\u6210\u679c dir.tif", 
+        "\u7f3a\u5c11\u6210\u679c fill.tif", 
+        "\u7f3a\u5c11\u6210\u679c link.tif", 
+        "\u7f3a\u5c11\u6210\u679c shed.tif", 
+        "\u7f3a\u5c11\u6210\u679c stream.tif"
+      ], 
+      "score": 0, 
+      "id": "q18", 
+      "passed": false
+    }, 
+    "id": "q18", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q18", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "kernel.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 102"
+      ], 
+      "score": 0, 
+      "id": "q19", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c kernel.tif"
+      ], 
+      "score": 0, 
+      "id": "q19", 
+      "passed": false
+    }, 
+    "id": "q19", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q19", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "density.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 102"
+      ], 
+      "score": 0, 
+      "id": "q20", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c density.tif"
+      ], 
+      "score": 0, 
+      "id": "q20", 
+      "passed": false
+    }, 
+    "id": "q20", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q20", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "idw.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 307"
+      ], 
+      "score": 0, 
+      "id": "q21", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c idw.tif"
+      ], 
+      "score": 0, 
+      "id": "q21", 
+      "passed": false
+    }, 
+    "id": "q21", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q21", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "kriging.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 307"
+      ], 
+      "score": 0, 
+      "id": "q22", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c kriging.tif"
+      ], 
+      "score": 0, 
+      "id": "q22", 
+      "passed": false
+    }, 
+    "id": "q22", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q22", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "avg.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 1"
+      ], 
+      "score": 0, 
+      "id": "q23", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c avg.shp"
+      ], 
+      "score": 0, 
+      "id": "q23", 
+      "passed": false
+    }, 
+    "id": "q23", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q23", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "central.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 1"
+      ], 
+      "score": 0, 
+      "id": "q24", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c central.shp"
+      ], 
+      "score": 0, 
+      "id": "q24", 
+      "passed": false
+    }, 
+    "id": "q24", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q24", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "ellipse.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 1"
+      ], 
+      "score": 0, 
+      "id": "q25", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c ellipse.shp"
+      ], 
+      "score": 0, 
+      "id": "q25", 
+      "passed": false
+    }, 
+    "id": "q25", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q25", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "slope.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 486"
+      ], 
+      "score": 0, 
+      "id": "q26", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c slope.tif", 
+        "\u7f3a\u5c11\u6210\u679c steep.tif"
+      ], 
+      "score": 0, 
+      "id": "q26", 
+      "passed": false
+    }, 
+    "id": "q26", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q26", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "classes.shp \u00b7 \u8bb0\u5f55\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 17"
+      ], 
+      "score": 0, 
+      "id": "q27", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c classes.shp"
+      ], 
+      "score": 0, 
+      "id": "q27", 
+      "passed": false
+    }, 
+    "id": "q27", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q27", 
+      "passed": true
+    }
+  }, 
+  {
+    "changedExpectation": {
+      "diff": [
+        "land.tif \u00b7 \u5217\u6570 \u5e94\u4e3a -111\uff0c\u5b9e\u9645 629"
+      ], 
+      "score": 0, 
+      "id": "q28", 
+      "passed": false
+    }, 
+    "missing": {
+      "diff": [
+        "\u7f3a\u5c11\u6210\u679c land.tif"
+      ], 
+      "score": 0, 
+      "id": "q28", 
+      "passed": false
+    }, 
+    "id": "q28", 
+    "correct": {
+      "diff": [], 
+      "score": 100, 
+      "id": "q28", 
+      "passed": true
+    }
+  }
+]

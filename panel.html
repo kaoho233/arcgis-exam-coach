@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>上机考试教练</title><style>/*CSS*/
+main{max-width:820px}select{width:100%;margin-bottom:12px}header{padding:15px 5%}h2{margin-top:12px}.path{font-size:15px}#state{font-size:14px}small{overflow-wrap:anywhere}</style>
+<header class="row"><strong>上机考试教练</strong><span id="state">正在读取题库</span></header><main id="app"></main><footer>ArcMap 10.8　·　仅在本机运行　·　点击路径即可全选</footer>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;'),btn=(k,t,c='')=>`<button data-act="${k}" class="${c}">${t}</button>`;
+let box,busy=false;
+const line=x=>`<div class="path">${esc(x)}</div>`, rows=a=>a.map(v=>'<li>'+esc(v)+'</li>').join('');
+function result(a){return `<p class="${a.passed?'ok':'bad'}">${a.id}　${a.passed?'通过':'未通过'} · ${a.score} 分　提示 ${a.hints} 次</p>${a.diff.length?'<ul>'+rows(a.diff)+'</ul>':''}`}
+function show(s){
+ box=s.current;
+ $('state').textContent='提示币 '+s.coins+'　·　答对 +1';
+ $('app').innerHTML=(box?`<article><div class="row"><b>${box.exam?'实操模拟考　'+box.index+' / 3':'单题训练'}　${box.id}</b><span id="clock"></span></div>
+ <h2>${esc(box.task)}</h2>输入副本（其他同组数据在相邻目录）${line(box.src)}输出目录${line(box.dest)}<b>成果名称</b>${line(box.outputs.join('　'))}
+ <small>先清除图层选择，恢复默认地理处理环境。${box.exam?'每题只交一次，提交后进入下一题。':'练习允许重查，注意同名旧成果。'}</small>
+ <ol>${rows(box.hints)}</ol><div class="flex">${btn('check','检查成果','primary')}${btn('hint','提示 −1 币')}${btn('giveup','放弃 / 看解析')}</div></article>`:
+ `<article><h2>抽取一道实操题</h2><select id="pick"><option value="">随机抽题</option>${s.items.map(([k,v])=>'<option value="'+k+'">'+k+' · '+esc(v)+'</option>').join('')}</select><div class="flex">${btn('draw','抽题','primary')}${btn('exam','实操模拟考')}</div><p>模拟考随机抽 3 题，共 60 分钟，每题限提交一次。按平均分生成成绩单，超时未交记零。</p></article>`)
+ +(s.last?`<article><h3>上次提交</h3>${result(s.last)}<details><summary>查看解析与步骤</summary><ol>${rows(s.review)}</ol></details></article>`:'')
+ +s.reports.slice().reverse().map(rep=>`<details><summary>模拟考　${rep.score} 分 · ${rep.time}</summary>${rep.results.map(result).join('')}<small>成绩单已保存到本场考试文件夹</small></details>`).join('')
+ +'<details><summary>最近 12 次提交</summary>'+s.attempts.slice().reverse().map(a=>'<small>'+a.time+'</small>'+result(a)).join('')+'</details>'+btn('quit','关闭本机服务')
+}
+async function run(cmd){
+ if(busy)return;
+ busy=true;
+ $('state').textContent=cmd==='check'?'ArcPy 正在判分，首次载入需要一些时间…':'处理中…';
+ try{
+ const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,id:$('pick')?.value})});
+ const data=await r.json();if(data.error)throw Error(data.error);
+ if(cmd==='quit'){box=null;$('state').textContent='已关闭';$('app').innerHTML='已存盘。可关闭此页面。';return}
+ show(data)
+ }catch(e){box=null;$('state').textContent='请重新打开教练或刷新页面';alert(e.message)}
+ finally{busy=false;tick()}
+}
+document.onclick=e=>{let k=e.target.dataset.act;if(!k)return;if((k==='giveup'||(k==='check'&&box?.exam))&&!confirm('确认提交本题？'))return;run(k)};
+function tick(){if(!box||busy)return;let t=Math.ceil(box.end-Date.now()/1000);if(t<=0){run('status');return}$('clock').textContent=Math.floor(t/60)+' 分 '+String(t%60).padStart(2,'0')+' 秒'}
+setInterval(tick,500);run('status')
+</script></html>
