@@ -38,17 +38,31 @@ class Handler(BaseHTTPRequestHandler):
             raw=self.headers.get('content-length','')
             if not raw.isdigit() or not 0<int(raw)<65:return self.send_error(400)
             qid=self.rfile.read(int(raw))
-            if qid not in coach.qs:return self.send_error(404)
+            is_guide=qid.startswith('guide:')
+            if not is_guide and qid not in coach.qs:return self.send_error(404)
             self.server.touch=time.time()
             try:
-                if coach.state['run'] and coach.state['run']['exam']:
-                    res={'error':u'请先完成教练中的实操模拟考。'}
+                if qid=='guide:panel':
+                    if not self.server.testing:os.startfile(origin+secret)
+                    res={'ok':True}
+                elif coach.state['run'] and coach.state['run']['exam']:
+                    res={'error':u'请双击“启动教练.bat”返回实操模拟考，交卷后再来带练。'}
+                elif is_guide:
+                    if qid.startswith('guide:focus:'):
+                        from course_link import lesson,save_step
+                        _,_,q,num=qid.split(':')
+                        lesson(q,int(num))
+                        save_step(q,int(num),self.server.testing)
+                        res={'ok':True}
+                    else:
+                        from training_maps import handle
+                        res=handle(qid,coach.base,self.server.testing)
                 else:
                     from grading import check
                     res=check(coach.qs[qid],join(coach.base,qid))
             except Exception:
                 with open(join(ROOT,'work','panel-error.log'),'ab') as f:traceback.print_exc(file=f)
-                res={'error':u'ArcPy 加载失败，请检查许可和 work/panel-error.log。'}
+                res={'error':u'请检查教材副本、ArcGIS 许可和地图文件锁。详细信息见 work/panel-error.log。'}
             self.send(json.dumps(res))
             return
         if not self.valid() or self.headers.get('Origin')!=origin or self.headers.get('Content-Type')!='application/json':return self.send_error(403)
@@ -59,7 +73,13 @@ class Handler(BaseHTTPRequestHandler):
             req=json.loads(self.rfile.read(length))
             cmd=req.get('cmd')
             if cmd=='quit':self.server.done=True
-            data=coach.act(cmd,req.get('id'))
+            if cmd=='map':
+                data=coach.act('status')
+                run=coach.state['run']
+                if run and data['current']['id']==req.get('id'):
+                    from training_maps import open_map
+                    data['map']=open_map(data['current']['id'],join(coach.base,run['dir']),self.server.testing)
+            else:data=coach.act(cmd,req.get('id'))
         except Exception:
             with open(join(ROOT,'work','panel-error.log'),'ab') as f:traceback.print_exc(file=f)
             data={'error':u'操作失败，请刷新面板或查看 work/panel-error.log'}
@@ -67,14 +87,18 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     global secret,coach,bridge
     test='--test' in sys.argv
+    guide='--guide' in sys.argv
+    def show(url):
+        os.startfile(join(ROOT,'game','training.html') if guide else url)
     try:s=HTTPServer(('127.0.0.1',PORT),Handler)
     except IOError:
         url=open(where).read().strip()
         if url.startswith(origin+'/') and not test:
             urllib2.build_opener(urllib2.ProxyHandler({})).open(url,timeout=4).close()
-            os.startfile(url)
+            show(url)
             return
         raise
+    s.testing=test
     secret='/'+uuid.uuid4().hex
     bridge='/practice-'+uuid.uuid4().hex
     if test:
@@ -89,7 +113,7 @@ def main():
     with open(where,'w') as f:f.write(origin+secret)
     info=join(ROOT,'game','session.js')
     with open(info,'wb') as f:f.write('window.arcSession='+json.dumps(bridge)+';')
-    if not test:os.startfile(origin+secret)
+    if not test:show(origin+secret)
     try:
         while not s.done and time.time()-s.touch<5400:
             s.handle_request()

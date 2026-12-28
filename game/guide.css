@@ -1,0 +1,80 @@
+.guideEntry{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:20px 24px;border:1px solid #b3ded4;border-radius:16px;background:#e4f6f1}
+.guideEntry small,.courseTop small,.classroom aside small{font-size:13px;font-weight:600;letter-spacing:.05em;color:#13756b}
+.guideEntry h2,.courseTop h2{margin:0}
+.guideEntry span{font-size:15px;color:#365665}
+.courseTop>div:first-child{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.course .sel{font-weight:600}
+.classroom{display:grid;grid-template-columns:248px minmax(0,1fr);gap:18px;align-items:start}
+.classroom aside,.lesson{background:#fff;border:1px solid #dbe6e8;border-radius:16px;box-shadow:0 3px 10px #142f3c05;min-width:0}
+.classroom aside{padding:16px 9px 10px;position:sticky;top:8px}
+.classroom aside small{padding-left:11px}
+.routeList{position:relative;max-height:calc(100vh - 260px);min-height:270px;overflow-y:auto;margin-top:10px;scrollbar-width:thin}
+.routeList button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;padding:10px 9px;line-height:1.45;font-size:14px}
+.routeList em{font:600 13px/1.6 Consolas,monospace;color:#587385;flex:0 0 24px;text-align:center;background:#edf3f6;border-radius:5px}
+.routeList .now{font-weight:600;color:#05645a;background:#def5ef}
+.routeList .now em{color:#fff;background:#087c71}
+.lesson{scroll-margin:8px;overflow-wrap:anywhere}
+.lessonHead{background:linear-gradient(115deg,#123547,#075354);color:white;border-radius:16px 16px 0 0;padding:22px 26px}
+.lessonHead h1{font-size:clamp(22px,2vw,28px);margin:4px 0 2px}
+.lessonHead p{font-size:16px;color:#deeff3;margin:0 0 14px}
+.lessonHead small{color:#99e7d6;letter-spacing:.05em;font-size:13px}
+.lessonHead .launchTip{display:inline-block;letter-spacing:0;color:#c4e1e5;margin-top:6px}
+.launch{padding:9px 14px;background:#73efd0;color:#0f3843;font-weight:bold;border:0;margin-right:14px;font-size:15px}
+.lessonBody{padding:18px 26px 15px}
+.track,.lineTitle,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.track button{font-size:14px;padding:5px 10px;white-space:nowrap}
+.lineTitle{gap:12px;margin:20px 0 7px}
+.lineTitle>b{font:600 14px Consolas,monospace;color:#14746b}
+.lineTitle h2{margin:0;font-size:21px}
+.doThis{font-size:17px;line-height:1.9}
+.toolHint{font-size:14px;color:#475e70;margin-bottom:14px}
+.toolHint strong{display:inline;font-size:15px;color:#115b61}
+.teach{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.teach>div{border-radius:12px;padding:13px 16px;background:#eff4f9;color:#224b68;font-size:15px}
+.teach>div+div{background:#e8f7f1;color:#0a5a50}
+.teach b{display:block;font-size:14px;margin-bottom:4px}
+.location{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid #dce6eb;background:#fafcfd;border-radius:9px;margin:10px 0;font-size:14px}
+.location code{font:14px/1.6 Consolas,monospace;user-select:all;word-break:break-all}
+.location button{padding:4px 8px;color:#156657}
+.paths{font-size:14px;color:#486274;margin:12px 0 0;padding:6px 0;border:0}
+.paths summary{font-weight:500}
+.actions{background:white;border-top:1px solid #dce5ea;padding:13px 0 9px;position:sticky;bottom:0;z-index:1}
+.actions button{font-size:15px;padding:9px 13px}
+.actions .primary{margin-left:auto}
+.actions .minor{color:#08645b;background:#f1fbf8}
+.footnote{font-size:13px}
+@media(max-width:970px){
+ body:has(.course) header{padding:10px 3% 0}
+ body:has(.course) main{width:94%;margin-top:13px}
+ body:has(.course) nav{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;margin-top:5px}
+ body:has(.course) nav button{padding:7px 9px;white-space:nowrap;font-size:14px}
+ .classroom{grid-template-columns:minmax(0,1fr);gap:10px}
+ .classroom aside{position:static;padding:5px}
+ .classroom aside small{display:none}
+ .routeList,.track{display:flex;flex-wrap:nowrap;overflow-x:auto;min-height:auto;margin:0;scrollbar-width:thin}
+ .routeList button{width:auto;white-space:nowrap;padding:7px 9px}
+ .courseTop{gap:5px}
+ .courseTop h2{font-size:17px}
+ .course progress{margin:8px 0}
+ .lessonHead,.lessonBody{padding:14px 16px}
+ .lineTitle{margin-top:12px}
+ .doThis{font-size:16px}
+}
+@media(max-width:590px){
+ body:has(.course) header .row{gap:0}
+ body:has(.course) header strong{font-size:17px}
+ body:has(.course) #stats,.courseTop small,.lessonHead .launchTip{display:none}
+ .courseTop .compact{margin:0}
+ .courseTop button,.track button{font-size:13px;padding:5px 8px}
+ .teach{grid-template-columns:1fr;gap:6px}
+ .teach>div{padding:9px 12px}
+ .actions button{font-size:14px;padding:8px}
+ .lessonHead p{margin-bottom:10px;font-size:15px}
+ .location{grid-template-columns:1fr auto}
+ .location code{grid-row:2;grid-column:1/-1}
+ .location button{grid-row:1;grid-column:2}
+ .guideEntry{padding:16px}
+}
+.launchMsg{color:#114c48;border-radius:10px;padding:9px 12px;background:#e6f6ef;margin-bottom:12px;font-size:14px}
+.toolHint b{color:#1b5268;font-size:15px}
+.hero+article{margin-top:14px}

@@ -2,6 +2,28 @@
 
 适用本机 ArcMap 10.8、ArcInfo 许可和 32 位 Python 2.7。整个项目位于 `E:\deepseek-harness\default-workspace\exam_coach`。游戏、面板均离线可用，不需要账户。教材原件保持原位，下面所有练习都从本目录内的副本开始。
 
+## 从这里开始实机带练
+
+在本机双击 **开始实机带练.bat**，页面会直接进入上次的课程和步骤。首次打开从街区图开始。浏览器放在一侧，ArcMap 放在另一侧，可以用 Win + 左箭头、Win + 右箭头分屏。无须先安装插件。其他电脑先按下节准备教材副本。
+
+1. 点 **打开本节 ArcMap 地图**。本地教练用 ArcPy 读取教材副本，在 `workspace/课程编号/lesson.mxd` 新建或重开工程，再启动 ArcMap。首次加载许可可能要几十秒。只有 ASCII 转栅格一节从空图开始。需要 ArcMap 10.8 安装目录内的 ISO A4 Landscape.mxd 模板。
+2. 对照每一步的操作、原理和预期现象动手做。第一节先在内容列表找 Blocks，打开属性表核对 219 个面，再按属性选择 `"FID" < 10`，最后把 **所选要素** 导出为 `workspace/start/first10.shp`。输出位置可直接复制。已有同名成果先自行归档。
+3. **下一步** 只切换讲解。连续两步使用同一工具时保留窗口，等填完参数再执行。带中间结果的步骤可点 **检查本步成果**。最后点 **检查整节成果**，查看差异，按提示修改后复查。首次验收获得经验。从实操题进入「逐步带练」时，验收结果会同步到当前题。保存地图后关闭上一份练习文档，再打开下一节。
+4. 在 **模拟考场 → 打开实操考场 → 实操模拟考** 独立做三题。每题点「打开本题 ArcMap 地图」，按本场新目录交付。考试开始后暂停带练检查。若误关考试页，可双击「启动教练.bat」恢复。20 道理论题的入口在「模拟考场」上半部分。
+
+![街区选择与导出实机带练示例](docs/guide.png)
+
+### 两天怎样安排
+
+|进度|实机任务|脱离提示后的自测|
+|---|---|---|
+|第一天 01–15|选择与导出、缓冲与叠置、投影、泰森多边形、栅格矢量互转、拓扑、镶嵌、制图、空间统计|自己说出缓冲距离的单位、相交与联合各保留哪些区域，再独立操作一次。|
+|第二天 16–30|坡度与条件提取、坡向、晕渲、掩膜、水文六步、密度、插值、TIN、体积、视域、ASCII 转换、脚本批处理|先不看步骤复述水文链，再做一场 60 分钟的实操模拟考。根据判分逐项重练。|
+
+30 节共 87 步，覆盖 9 章。每节有独立地图和成果检查。28 题复用下方实操规则，另有两节入门课。街区课检查面数、面积与位置。制图课读取已保存的 `workspace/layout/lesson.mxd`，检查 county_pop 七级分级设色、布局图例和 `population.pdf` 文件头。分级算法、标题、指北针、比例尺及版面观感请对照步骤自行核对。检查器无法知道每次鼠标点击，也不会代做作业。
+
+**进度与地图**　游戏将课程进度、验收和经验保存到同一浏览器，可在学习报告备份。地图和成果另外保存在磁盘。重开不会覆盖已有 MXD。如果误删输入层，先关闭地图，把旧 lesson.mxd 改名保留，再点打开。带练用的是工作副本，请把编辑结果另存到课程目录，避免影响后续练习。关闭本机服务可从「启动教练.bat」进入教练，在页面底部操作。
+
 ## 从 GitHub 下载后
 
 **只刷题**　解压或克隆后直接打开 `game/index.html`。224 题、29 关和模拟考均可在本机浏览器中加载，不需要 ArcGIS 或 Python。实操需要另备教材数据及 ArcGIS 10.8。
@@ -11,10 +33,10 @@
 1. 在项目上一级放好已解压的 Chp3data、Chp4、Chp5data、Chp7data、Chp8data、Chp9data、Chp11data。目录层级见 [文件清单](文件清单.md)。已有完整 workspace/data 副本的电脑可以跳过复制。
 2. 运行 `python -X utf8 work/prepare_data.py`（Python 3），把所需目录复制到 workspace/data，并创建各实操题的结果文件夹。脚本不会覆盖已有的教材副本。
 3. 要核实数据库内部路径，可执行 `& 'C:\Python27\ArcGIS10.8\python.exe' work/probe.py`，再运行 `python -X utf8 sync.py`。没有配套数据时，sync.py 仅校验题库结构并重建浏览器缓存。
-4. 预打包的插件和工具箱使用上方 E 盘路径。在不同目录使用时，可直接双击“启动教练.bat”。若需要 ArcMap 内的按钮，请调整 `ExamCoach.pyt` 和 `addin/Install/ExamCoach_addin.py` 的 ROOT 并按下文重新打包。
+4. 工具箱会从自身目录定位项目。使用其他安装路径时，可以直接使用开始实机带练.bat 或 ExamCoach.pyt。预打包的工具条使用上面的 E 盘路径，如需移动，请修改 `addin/Install/ExamCoach_addin.py` 的 ROOT 并重新打包。
 5. 运行教练测试之前需要一份体积样例。完成步骤 2 后，执行 `& 'C:\Python27\ArcGIS10.8\python.exe' -c "from solutions.reference import run; import os; run('q11', os.path.abspath('work/baseline/q11'))"`。仅首次运行，无需提交生成文件。
 
-## 第一次使用
+## 独立刷题与专项练习
 
 1. 双击 **启动游戏.bat**。如果浏览器未启动，用 Edge 或 Chrome 打开 `game\index.html`。点“进入第 1 关”。每关答对至少 60% 得一星，80% 得两星，全部答对得三星。通过一关解锁下一关。所有知识卡、速查和实操训练随时可用。
 2. 看实操题时，点击路径即可全选，复制到 ArcCatalog 定位，或在“目录”窗口连接 `workspace\data`。同组输入若有多个，题面给出主文件，其他文件在同一实验目录。凡涉及编辑字段、几何、定义投影或修改图层结构，先将练习源导出至自己的题目文件夹。请勿在原教材目录练习。
@@ -25,16 +47,16 @@
 
 - 首页的“针对练习”每次选 8 题，优先选择错题和到期题，再按薄弱章节补充未做题。错题 10 分钟后到期，连续答对按 1、3、7、14、30 天安排复习。复习统计从新版开始积累，原进度、星级与错题本沿用。
 - “实操训练”支持搜索题号、数据文件和工具，可以筛选章节和实测状态。点题内“复制路径”或“复制目录”，录入 ArcMap 更方便。若需重新制作，请先把之前的成果移出当前题号目录。
-- 游戏的实测按钮只在点击时联系本机 127.0.0.1，使用本次服务启动时生成的独立随机路径，仅能检查题库中已有实操题的固定提交目录，不接收文件路径。检查时不要关闭教练服务。教练处于计时模拟考时该入口停用。连接失败时可在教练直接提交，再手动自评。
+- 游戏在实测、切步同步、打开地图和实操考场时联系本机 127.0.0.1，使用每次启动生成的随机会话路径。只接收内置的课程、步骤和操作编号，不接收文件路径。检查时不要关闭教练服务。教练处于计时模拟考时该入口停用。连接失败时可在教练直接提交，再手动自评。
 - “学习报告”可查看最近 8 场模拟考走势、分章准确率与专项重练。点“备份进度”保存 JSON，换浏览器时用“恢复存档”导入并确认。恢复会替换当前游戏进度，请先备份。仅恢复自己保存的文件。存档不含 GIS 成果。
 - 作答时可用数字键选择第几个可用选项。页面空白处按回车可确认答案或进入下一题。
 
 ## 安装、启用和卸载
 
-- 首选关闭 ArcMap 后双击 **安装插件.bat**。在 Esri 安装器中核实这是本机生成的 ExamCoach.esriaddin 并安装。重新打开 ArcMap，在 Customize → Add-In Manager 检查“上机考试教练”，再从 Customize → Toolbars 勾选同名工具条，点击“抽题与检查成果”。安装包未签名，受管理的机器若禁止加载，直接使用下方工具箱。
-- **工具箱无需安装**。打开 ArcToolbox，在根节点右键“添加工具箱”，选本目录的 `ExamCoach.pyt`。双击“01 抽题与模拟考”并确认运行。也可双击“02 单独检查练习成果”，选择题号，在结果窗口查看本题的固定目录判分。02 用于复核，计时、提示和成绩单由 01 的面板负责。
+- 首选关闭 ArcMap 后双击 **安装插件.bat**。在 Esri 安装器中核实这是本机生成的 ExamCoach.esriaddin 并安装。重新打开 ArcMap，在 Customize → Add-In Manager 检查“上机考试教练”，再从 Customize → Toolbars 勾选同名工具条，点击“抽题与检查成果”。如已装过旧版，请更新到 2.0。工具条的「实机带练」打开游戏课程。「打开本步工具」会核对当前文档并定位到对应的地理处理工具，手工步骤显示文字提示。安装包未签名，受管理的机器若禁止加载，直接使用下方工具箱。
+- **工具箱无需安装**。打开 ArcToolbox，在根节点右键“添加工具箱”，选本目录的 `ExamCoach.pyt`。双击“01 抽题与模拟考”并确认运行。也可双击“02 单独检查练习成果”，选择题号，在结果窗口查看本题的固定目录判分。双击 **03 ArcMap 实机带练** 也能启动完整课程。02 用于复核，计时、提示和成绩单由 01 的面板负责。
 - 也可直接双击 **启动教练.bat**。Python Add-In 的可用组件没有原生 Dockable Window，因此面板在本机浏览器中，可和 ArcMap 并排。它只监听 127.0.0.1 的 49718 端口，随机会话路径，首次检查需加载 ArcPy，可能等待数十秒。页面底部“关闭本机服务”退出进程，闲置 90 分钟也会自动退出。计时按真实时钟继续，重开后恢复或补记超时。若启动失败，检查端口是否占用及 `work\panel-error.log`。单次只使用一个面板标签页。
-- 卸载时关闭面板服务，Customize → Add-In Manager 选中插件并删除，重启 ArcMap。在 ArcToolbox 右键移除工具箱引用。无需删除题库、副本和战绩。本地工具条与工具箱按指定 E 盘绝对路径配置，移动项目需同步修改两处 ROOT 并重新运行 `python work\package.py` 打包和安装。
+- 卸载时关闭面板服务，Customize → Add-In Manager 选中插件并删除，重启 ArcMap。在 ArcToolbox 右键移除工具箱引用。无需删除题库、副本和战绩。本地工具条按指定 E 盘绝对路径配置，移动项目需修改插件脚本的 ROOT 并重新运行 `python work\package.py` 打包和安装。
 - 运行环境为 `C:\Python27\ArcGIS10.8\python.exe` 和同目录 pythonw.exe。静态游戏直接读取本地脚本，无需服务器。维护题库、打包和部分测试另用 Python 3.12、Pillow、Node 24 及 Edge。
 
 ## 训练与考试
@@ -80,14 +102,15 @@
 |q27|栅格转面|classes.shp，17 个面|
 |q28|面转栅格|land.tif，gridcode，像元中心分配|
 
-检查器读取磁盘成果，不依赖当前 MXD。二元评分只有 0 或 100 分，会列出缺少的文件、期望与实际差异。矢量比对几何类型、记录数、空间参考、必要字段及非空结果的范围与几何总量。栅格按行列、像元、范围、空间参考、像素类型、有效值数、极值和均值等比对。另按 4×4 分区比较有效像元数和均值，并对点要素检查点位和空几何数。统计一致不保证每个像元或顶点一致。拓扑以成员、容差、错误成果核验，镶嵌以源影像名称、景数、波段和空间参考核验。不能由输出证明是否逐步点击了特定工具、是否亲手搭建模型、是否计算了镶嵌统计或是否使用指定脚本。判分和示范结果对应本机 10.8 默认环境。
+表中 28 道实操题的检查器读取磁盘成果。二元评分只有 0 或 100 分，会列出缺少的文件、期望与实际差异。矢量比对几何类型、记录数、空间参考、必要字段及非空结果的范围与几何总量。栅格按行列、像元、范围、空间参考、像素类型、有效值数、极值和均值等比对。另按 4×4 分区比较有效像元数和均值，并对点要素检查点位和空几何数。统计一致不保证每个像元或顶点一致。拓扑以成员、容差、错误成果核验，镶嵌以源影像名称、景数、波段和空间参考核验。不能由输出证明是否逐步点击了特定工具、是否亲手搭建模型、是否计算了镶嵌统计或是否使用指定脚本。判分和示范结果对应本机 10.8 默认环境。
 
 ## 追加题目与修改判分
 
 1. 备份后用 UTF-8 编辑根目录 questions.json 的数组。复制同类型题，设置不重复的字母数字 ID、数字 chapter、stage、topic、title、prompt、type、difficulty、freq、dataPath、tool、steps、params、answer、explanation、keyPoints、pitfalls。topic 给新知识点用不同整数。dataPath 从项目根开始。新增库内要素路径先用 ArcPy 描述，并在 work/probe.tsv 追加一行以该相对数据路径开头的记录（不含 workspace/data/）。真实文件直接按路径检查。
 2. choice、locate 的 options 为选项数组，answer 为其中一个字符串。order 的 answer 与 steps 相同。quick 仅给精选选择题设置 true。各关 5 至 10 题，新增关卡按章连续编号。practice 需要 minutes、成果名数组 answer 和 check，在 workspace 创建同名题号目录。
 3. check 以相对题目输出目录的成果路径为键，值为期望指标。例如 q04 的 ring.shp 可检查 geometry 为 Polygon、count 为 1、sr 为 GCS_WGS_1984。保留完整判据可减少误判。用新的独立副本运行参考过程后，根据 grading.inspect 的实际输出更新对应指标。数值容差在 grading.difference 中，计数和文本严格匹配，fields 允许增加字段。每个新判分题增加 solutions 下同 ID 的脚本并提供 solve(folder)，可复用 reference.py。
-4. 在项目目录运行 `python -X utf8 sync.py` 验证并重建 game/bank.js。游戏的静态缓存由 questions.json 生成，不要直接编辑缓存。重新打开浏览器和教练。不要用 work/make.py 覆盖已经人工修改的题库，该文件只用于最初编制。
+4. 带练步骤保存在 `game/course.js`，每步含标题、操作、原因、预期现象、工具和待查文件。课程编号对应 `training_maps.py` 的数据源和 `questions.json` 的题号。工具栏与游戏使用相同的步骤。新增课程也要同步更新两天的分组、总节数及测试断言。
+5. 在项目目录运行 `python -X utf8 sync.py` 验证并重建 game/bank.js。游戏的静态缓存由 questions.json 生成，不要直接编辑缓存。重新打开浏览器和教练。不要用 work/make.py 覆盖已经人工修改的题库，该文件只用于最初编制。
 
 ## 自测与文件
 
@@ -97,14 +120,17 @@
 python -X utf8 sync.py
 node tests/smoke.mjs
 $py = 'C:\Python27\ArcGIS10.8\python.exe'
-& $py -m py_compile ExamCoach.pyt coach.py panel.py grading.py addin/Install/ExamCoach_addin.py
+& $py -m py_compile ExamCoach.pyt coach.py panel.py grading.py training_maps.py course_link.py addin/Install/ExamCoach_addin.py
 & $py tests/coach_test.py
+& $py tests/maps_test.py
+& $py tests/layout_test.py
 & $py tests/checks.py
 & $py solutions/q11.py
 ```
 
-- tests/smoke.mjs 使用独立 Edge 配置，重建学习报告样例。自动通关时实操按自评通过，ArcPy 测试另行运行。
-- tests/coach_test.py 检查教练存档、超时、真实工具箱导入、参数和插件包。tests/checks.py 在 work 内新建临时结果目录。tests/verification.json 记录空目录、正确结果与改变预期值三项，tests/wrong_outputs.json 记录三份有误的文件（错误体积、错用坡向、镜像坡度）。要重测面板，先退出在用的教练，运行 `& $py panel.py --test`，在第二个终端运行 `node tests/panel.mjs`。使用隔离的测试存档，结束后自动退出服务。
+- tests/smoke.mjs 使用独立 Edge 配置，在 work 目录生成学习报告样例。自动通关时实操按自评通过，ArcPy 测试另行运行。
+- tests/maps_test.py 在 work 中创建并重新打开 30 张练习地图，检查数据源与街区导出。若已有 work/baseline/q01 到 q28，可加 `--verify-results` 复测整节与中间成果。tests/layout_test.py 用本机 LandscapeClassic 模板和 StdResidPolygons 样式构建七级设色与图例，比较导出 PDF 前后的验收结果。
+- tests/coach_test.py 检查教练存档、超时、真实工具箱导入、参数和插件包。tests/checks.py 在 work 内新建临时结果目录。tests/verification.json 记录空目录、正确结果与改变预期值三项，tests/wrong_outputs.json 记录三份有误的文件（错误体积、错用坡向、镜像坡度）。要重测面板，先退出在用的教练，运行 `& $py panel.py --test`，在第二个终端运行 `node tests/panel.mjs`。使用隔离的测试存档，测试模式实际创建地图、检查文件，跳过弹出 ArcMap 窗口，结束后退出服务。
 - solutions/q01.py 到 q28.py 分别可运行，调用 solutions/reference.py 的相应分支，结果写到 workspace/examples 下的新目录。solutions/Clip.py 为可加到工具箱的批裁剪样例，参数依次为输入工作空间、裁剪要素、已建输出工作空间，均作为输入参数。目标使用 workspace/q16/lab.gdb。
 - 本地开发环境的 work 下包含核查和测试输出，仓库仅保留准备数据、清点数据和打包的三个脚本。work/probe.tsv 是 ArcPy 数据清单，work/base.log、work/bench2.log、work/extra2.log、work/more.log 记录基准、统计和补充实验。无需运行这些编制脚本。详细路径见 文件清单.md。
 

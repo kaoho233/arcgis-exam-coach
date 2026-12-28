@@ -31,7 +31,7 @@ try{
  assert.equal(await js("hit('home');hit('stage:2-2');while(p.run){solve();hit('mark');hit('next')}p.stars['2-2']"),3);
  assert.equal(await js("hit('exam');hit('begin');p.run.list.length===20&&p.run.end>Date.now()+3590000"),true);
  assert.equal(await js("for(let i=0;i<20;i++){solve();if(i<19)hit('jump:'+(i+1))}hit('submit');p.history[0].score"),100);
- fs.writeFileSync('学习报告样例.md',await js('md()'),'utf8');
+ fs.writeFileSync('work/学习报告样例.md',await js('md()'),'utf8');
  assert.equal(await js("hit('exam');hit('begin');p.run.end=Date.now()-1000;tick();p.history[0].score===0&&p.wrong.length===20"),true);
  assert.equal(await js("hit('wrong');hit('retry');solve();hit('mark');p.wrong.length"),19);
  assert.equal(await js("hit('lab');hit('one:q11');hit('ready');hit('self:y');hit('next');p.history[0].score"),100);

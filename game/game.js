@@ -21,7 +21,7 @@ function start(ids,mode,stage=null){
  p.run={mode,stage,list,i:0,started:Date.now(),end:mode==='exam'?Date.now()+3600000:0};go('quiz')
 }
 let page='',arg;
-const menu={home:'章节地图',exam:'模拟考场',lab:'实操训练',quick:'考前速查',wrong:'错题本',fav:'收藏',report:'学习报告'};
+const menu={home:'章节地图',guide:'实机带练',exam:'模拟考场',lab:'实操训练',quick:'考前速查',wrong:'错题本',fav:'收藏',report:'学习报告'};
 function head(){
  if(p.day!==date()){p.day=date();p.done=0}
  $('#stats').textContent=rank()+'　'+p.xp+' XP　/　连击 '+p.streak+'　/　提示币 '+p.coins;
@@ -32,6 +32,7 @@ function terrain(){return '<svg viewBox="0 0 500 340" fill="none" aria-hidden="t
 function home(){
  const next=stages.find(s=>!p.stars[s.k]),n=Object.keys(p.stars).length;
  return `<div class="hero">${terrain()}<small>GIS  /  实验训练路线　${n} / ${stages.length} 关</small><h1>${p.run?'继续上次练习':next?'第 '+next.c+' 章 · '+names[next.c]:'全章通关'}</h1><p>${chapters.length} 章 · ${BANK.length} 题 · ${BANK.filter(q=>q.check).length} 道实操 · 累计 ${Object.values(p.stars).reduce((a,b)=>a+b,0)} ★</p>${p.run?b('继续作答 →','quiz'):next?b('进入第 '+next.s+' 关 →','stage:'+next.k):b('挑战模拟考','exam')}</div>
+ <div class="guideEntry"><div><small>ARCMAP　/　实机带练</small><h2>两天带练计划 · 30 个实验</h2><span>跟着步骤操作，在 ArcMap 里交出成果。已通过 ${lead.done()} 节</span></div>${b('进入实机带练 →','guide','primary')}</div>
  ${plan()}<div class="row"><h2>章节地图</h2><small>每关答对 60% 解锁下一关 · 知识卡随时可读</small></div><div class="grid">${chapters.map(c=>{
  let ls=stages.filter(x=>x.c===c),passed=ls.filter(x=>p.stars[x.k]).length;
  return `<article class="route ${next?.c===c?'active':''}"><div class="row"><span class="num ok">${cap(c)}</span>${b('知识卡 ↗','cards:'+c,'link')}</div><h2>${names[c]}</h2><small>${ls.flatMap(s=>s.ids).length} 题　已过 ${passed} / ${ls.length} 关</small>${bar(passed,ls.length)}<div class="flex">${ls.map(s=>{let locked=!p.stars[s.k]&&s!==next;return b('第 '+s.s+' 关<br>'+(locked?'未解锁':p.stars[s.k]?'★'.repeat(p.stars[s.k]):s.ids.length+' 题'),'stage:'+s.k,s===next?'primary':p.stars[s.k]?'gold':'',locked)}).join('')}</div></article>`
@@ -84,12 +85,13 @@ function results(){
  return `<div class="hero"><small>${esc(r.date)}${r.elapsed?"　用时 "+Math.floor(r.elapsed/60000)+" 分 "+Math.floor(r.elapsed/1000%60)+" 秒":""}</small><h1>${r.score} 分　${r.stage?(r.stars?'★'.repeat(r.stars):'再试一次'):r.mode==='exam'?'模拟考成绩':'专项成绩'}</h1>${b('返回章节地图','home')} ${b('复习错题','wrong')}</div><article><h3>薄弱章节</h3>${weak.join('<br>')||'本次全部答对。'}</article><h2>逐题解析</h2>${r.list.map((a,i)=>`<details><summary class="${a.ok?'ok':'bad'}">${i+1}　${a.ok?'✓':'×'}　${esc(db[a.id].title)}</summary>${esc(db[a.id].prompt)}${review(a)}${b('重练','one:'+a.id)}</details>`).join('')}`
 }
 
-function md(){return ['# ArcGIS 上机学习报告',date()+'　'+rank()+'　'+p.xp+' XP　已通关 '+Object.keys(p.stars).length+' / '+stages.length,'## 各章答对 / 尝试',...chapters.map(c=>'- 第 '+c+' 章 '+names[c]+'　'+(p.log[c]?.yes||0)+' / '+(p.log[c]?.total||0)),'## 待复习',...p.wrong.map(id=>'- '+id+' '+db[id].title+'　'+db[id].pitfalls.join(' ')),'## 实操实测',...Object.entries(p.verified).map(([id,t])=>'- '+id+' '+db[id].title+'　'+(t.passed?'通过':'未通过')+'　'+t.time),'## 最近成绩',...p.history.map(r=>'- '+r.date+'　'+(r.stage|| (r.mode==='exam'?'模拟考':'专项'))+'　'+r.score+' 分')].join('\n\n')}
+function md(){return ['# ArcGIS 上机学习报告','实机带练已验收 '+lead.done()+' / 30 节',date()+'　'+rank()+'　'+p.xp+' XP　已通关 '+Object.keys(p.stars).length+' / '+stages.length,'## 各章答对 / 尝试',...chapters.map(c=>'- 第 '+c+' 章 '+names[c]+'　'+(p.log[c]?.yes||0)+' / '+(p.log[c]?.total||0)),'## 待复习',...p.wrong.map(id=>'- '+id+' '+db[id].title+'　'+db[id].pitfalls.join(' ')),'## 实操实测',...Object.entries(p.verified).map(([id,t])=>'- '+id+' '+db[id].title+'　'+(t.passed?'通过':'未通过')+'　'+t.time),'## 最近成绩',...p.history.map(r=>'- '+r.date+'　'+(r.stage|| (r.mode==='exam'?'模拟考':'专项'))+'　'+r.score+' 分')].join('\n\n')}
 function render(){
+ if(page==='guide')return lead.render();
  if(page==='home')return home();
  if(page==='quiz')return quiz();
  if(page==='result')return results();
- if(page==='exam')return `<div class="hero">${terrain()}<small>60 分钟　/　100 分</small><h1>模拟考场</h1><p>每章各抽一题选择和一题排序或定位，另抽两题。共 20 个主题，每题 5 分。可回看修改，到时自动交卷。</p><p>关闭页面仍计时。实操模拟考在 ArcMap 考试教练中进行。</p>${b('开始考试','begin')}</div>`;
+ if(page==='exam')return `<div class="hero">${terrain()}<small>60 分钟　/　100 分</small><h1>模拟考场</h1><p>每章各抽一题选择和一题排序或定位，另抽两题。共 20 个主题，每题 5 分。可回看修改，到时自动交卷。</p><p>关闭页面仍计时。</p>${b('开始考试','begin')}</div><article><h2>ArcMap 实操模拟考</h2><p>随机 3 题，60 分钟。每题在全新的目录中打开地图、做完并提交一次。点下方按钮进入教练，再点「实操模拟考」开始计时。</p>${b('打开实操考场 ↗','realexam','primary')}<p class="muted" id="examConnection" role="status">请先运行「开始实机带练.bat」。</p></article>`;
  if(page==='cards'||page==='quick')return '<h2>'+(page==='quick'?'考前速查 · '+BANK.filter(x=>x.quick).length+' 条':names[arg]+' · 知识卡')+'</h2><input id="search" placeholder="搜索工具、参数或易错点"><div id="cards">'+cards()+'</div>';
  if(page==='report')return reportPanel();
  if(page==='lab')return labPage();
@@ -107,8 +109,18 @@ document.addEventListener('click',e=>{
  let z=e.target.closest('button[data-a]');if(!z||z.disabled)return;
  let [k,v]=z.dataset.a.split(':'),r=p.run,a=r?.list[r.i],q=a&&db[a.id];
  if(r?.end&&Date.now()>=r.end)return finish();
- if(r?.end&&['quick','lab','fav','wrong','report','home','exam','cards'].includes(k))return alert('请先交卷，考试中暂不开放学习资料。');
+ if(r?.end&&['realexam','guideq','guide','quick','lab','fav','wrong','report','home','exam','cards'].includes(k))return alert('请先交卷，考试中暂不开放学习资料。');
  switch(k){
+ case 'realexam':{
+  const note=$('#examConnection');z.disabled=true;
+  lead.api('panel').then(()=>note.textContent='已请求打开本机教练，若有未完成的训练会先恢复。').catch(()=>note.textContent='请先运行「开始实机带练.bat」，再打开考场。').finally(()=>z.disabled=false);
+  return
+ }
+ case 'guideq':{
+  const pos=COURSE.findIndex(task=>task.id===v);
+  if(pos>=0&&!lead.busy){lead.state().pos=pos;lead.filter=0;lead.feedback=null;lead.status='';go('guide');lead.api('focus').catch(()=>{})}
+  return
+ }
  case 'smart':return start(recommend(),'drill');
  case 'autograde':return autoGrade(a,q,z);
  case 'backcheck':a.self=false;break;
@@ -180,8 +192,8 @@ function practical(a,q){
  if(a.self)return `<h3>对照步骤逐项自评</h3>${explain(q)}<div class="flex">${b('全部符合','self:y','primary')} ${b('尚未符合','self:n')} ${b('返回检测','backcheck')}</div>`;
  let trouble=a.inspect&&!a.inspect.passed;
  return `<div class="note">${q.minutes} 分钟参考用时 · 请按指定名称保存，确认当前目录中没有旧成果。</div>
- <div class="flex">${b('ArcPy 检查成果','autograde','primary')}${b('我做好了 · 自评','ready')}${b('放弃并看解析','self:n','link')}</div>
- <p id="gradeStatus" aria-live="polite" class="muted">先打开“启动教练.bat”，即可直接检查上方目录。通过后记分，失败可修改后再查。</p>
+ <div class="flex">${b('逐步带练','guideq:'+q.id,'primary')}${b('ArcPy 检查成果','autograde')}${b('我做好了 · 自评','ready')}${b('放弃并看解析','self:n','link')}</div>
+ <p id="gradeStatus" aria-live="polite" class="muted">运行“开始实机带练.bat”后，可用 ArcMap 打开地图并检查上方目录。通过后记分，失败可修改后再查。</p>
  ${trouble?`<div class="issues"><b>上次未通过 · ${esc(a.inspect.time)}</b><ul>${a.inspect.diff.map(v=>'<li>'+esc(v)+'</li>').join('')}</ul><b>复查建议</b><p>${esc(a.inspect.diff.some(x=>x.includes('缺少成果'))?'先在目录窗口中刷新输出文件夹，核对扩展名和 GDB 内层级。':q.pitfalls.join(' '))}</p></div>`:''}`
 }
 function due(){
@@ -214,7 +226,7 @@ function labList(){
 function reportPanel(){
  let exam=p.history.filter(a=>a.mode==='exam').slice(0,8).reverse();
  return `<article><div class="row"><h2>学习报告</h2><div class="flex compact">${b('导出 Markdown','download','primary')}${b('备份进度','backup')}${b('恢复存档','restore')}<input id="savedFile" type="file" hidden accept=".json"></div></div>
- <p>已尝试 ${Object.keys(p.learn).length} / ${BANK.length} 题 · 待复习 ${p.wrong.length} 题 · 最近实测通过 ${Object.values(p.verified).filter(x=>x.passed).length} 题</p>
+ <p>已尝试 ${Object.keys(p.learn).length} / ${BANK.length} 题 · 实机带练 ${lead.done()} / ${COURSE.length} 节 · 待复习 ${p.wrong.length} 题 · 最近实测通过 ${Object.values(p.verified).filter(x=>x.passed).length} 题</p>
  ${exam.length?'<h3>近 '+exam.length+' 场模拟考</h3><div class="trend">'+exam.map(x=>'<div title="'+esc(x.date)+'"><b>'+x.score+'</b><i style="height:'+Math.max(2,Math.min(100,x.score))+'px"></i><small>'+esc(x.date.split(' ')[0])+'</small></div>').join('')+'</div>':''}
  <small>备份包含本机游戏进度与最近 30 次成绩，不包含 GIS 文件。单题复习记录从升级后开始。</small></article>
  <div class="grid">${chapters.map(c=>{let t=p.log[c]||{yes:0,total:0},bad=p.wrong.filter(id=>db[id]?.chapter===c);return `<article><h3>${names[c]}</h3><div class="row">${t.yes} / ${t.total} 正确 <b>${t.total?Math.round(t.yes/t.total*100)+'%':'未练'}</b></div>${bar(t.yes,t.total||1)}<div class="flex">${b('知识卡','cards:'+c)}${b('重练 '+bad.length+' 题','weak:'+c,'',!bad.length)}</div></article>`}).join('')}</div>
@@ -231,6 +243,12 @@ function validProgress(data){
  const id=v=>typeof v==='string'&&Object.hasOwn(db,v);
  const uint=n=>Number.isSafeInteger(n)&&n>=0;
  const list=a=>Array.isArray(a)&&a.every(id);
+ if(s?.guide&&(!Number.isInteger(s.guide.pos)||!COURSE[s.guide.pos]||!['steps','passed'].every(k=>s.guide[k]&&Object.getPrototypeOf(s.guide[k])===Object.prototype)))fail();
+ if(s?.guide){
+  const courseEntry=id=>COURSE.find(q=>q.id===id);
+  for(const [name,step] of Object.entries(s.guide.steps))if(!uint(step)||!courseEntry(name)?.steps[step])fail();
+  for(const [name,time] of Object.entries(s.guide.passed))if(!uint(time)||!courseEntry(name))fail()
+ }
  if(!s||!['stars','learn','log','verified'].every(k=>s[k]&&Object.getPrototypeOf(s[k])===Object.prototype)||!['xp','done','coins','streak'].every(k=>uint(s[k]))||!list(s.wrong)||!list(s.fav)||!Array.isArray(s.history)||s.history.length>30)fail();
  for(let [k,v] of Object.entries(s.stars))if(!stages.some(x=>x.k===k)||![1,2,3].includes(v))fail();
  for(let [k,v] of Object.entries(s.log))if(!chapters.includes(+k)||!uint(v.yes)||!uint(v.total)||v.yes>v.total)fail();
@@ -266,4 +284,4 @@ document.addEventListener('keydown',e=>{
 });
 
 setInterval(tick,500);
-go(p.run?'quiz':'home');
+go(location.hash==='#guide'&&!p.run?.end?'guide':p.run?'quiz':'home');

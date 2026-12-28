@@ -21,7 +21,7 @@ print('PASS coach state, hint, retry, exam timeout, JSON')
 tbx=join(ROOT,'ExamCoach.pyt')
 tb=arcpy.ImportToolbox(tbx,'examcoach')
 print(arcpy.ListTools('*_examcoach'))
-assert len(arcpy.ListTools('*_examcoach'))==2
+assert len(arcpy.ListTools('*_examcoach'))==3
 m=imp.load_source('exam_tool',tbx)
 tools=m.Toolbox().tools
 assert len(tools[1]().getParameterInfo()[0].filter.list)==len(c.qs)
@@ -42,3 +42,15 @@ button=config.find('.//'+ns+'Button')
 assert getattr(mod,button.get('class'))().enabled
 assert os.path.isfile(join(mod.ROOT,'panel.py'))
 print('PASS addin real pythonaddins import, button, path, archive')
+import course_link
+course=json.loads(open('game/course.js','rb').read().split('=',1)[1].strip().rstrip(';'))
+available=set(x.lower() for x in arcpy.ListTools())
+for item in course:
+    for step in item['steps']:
+        t=step['tool']
+        if t:
+            path,name=course_link.toolbox(arcpy.GetInstallInfo()['InstallDir'],t)
+            assert os.path.isfile(path) and t.lower() in available,t
+for cmd in config.findall('.//'+ns+'Commands/'+ns+'Button'):
+    assert getattr(mod,cmd.get('class'))().enabled
+print('PASS all guide tools and toolbar imports')

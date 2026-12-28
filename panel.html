@@ -10,7 +10,9 @@ function show(s){
  box=s.current;
  $('state').textContent='提示币 '+s.coins+'　·　答对 +1';
  $('app').innerHTML=(box?`<article><div class="row"><b>${box.exam?'实操模拟考　'+box.index+' / 3':'单题训练'}　${box.id}</b><span id="clock"></span></div>
- <h2>${esc(box.task)}</h2>输入副本（其他同组数据在相邻目录）${line(box.src)}输出目录${line(box.dest)}<b>成果名称</b>${line(box.outputs.join('　'))}
+ <h2>${esc(box.task)}</h2><div class="flex">${btn('map','打开本题 ArcMap 地图 ↗','sel')}<small>加载输入副本，保留本题已保存的地图。</small></div>
+ ${s.map?'<div class="note">'+esc(s.map.error||('已请求启动 ArcMap。'+(s.map.layers.length?'载入 '+s.map.layers.join('、'):'本题使用空白地图。')) )+'</div>':''}
+ 输入副本（其他同组数据在相邻目录）${line(box.src)}输出目录${line(box.dest)}<b>成果名称</b>${line(box.outputs.join('　'))}
  <small>先清除图层选择，恢复默认地理处理环境。${box.exam?'每题只交一次，提交后进入下一题。':'练习允许重查，注意同名旧成果。'}</small>
  <ol>${rows(box.hints)}</ol><div class="flex">${btn('check','检查成果','primary')}${btn('hint','提示 −1 币')}${btn('giveup','放弃 / 看解析')}</div></article>`:
  `<article><h2>抽取一道实操题</h2><select id="pick"><option value="">随机抽题</option>${s.items.map(([k,v])=>'<option value="'+k+'">'+k+' · '+esc(v)+'</option>').join('')}</select><div class="flex">${btn('draw','抽题','primary')}${btn('exam','实操模拟考')}</div><p>模拟考随机抽 3 题，共 60 分钟，每题限提交一次。按平均分生成成绩单，超时未交记零。</p></article>`)
@@ -21,9 +23,9 @@ function show(s){
 async function run(cmd){
  if(busy)return;
  busy=true;
- $('state').textContent=cmd==='check'?'ArcPy 正在判分，首次载入需要一些时间…':'处理中…';
+ $('state').textContent=cmd==='map'?'正在准备 ArcMap 地图，首次可能需要几十秒…':cmd==='check'?'ArcPy 正在判分，首次载入需要一些时间…':'处理中…';
  try{
- const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,id:$('pick')?.value})});
+ const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,id:cmd==='map'?box?.id:$('pick')?.value})});
  const data=await r.json();if(data.error)throw Error(data.error);
  if(cmd==='quit'){box=null;$('state').textContent='已关闭';$('app').innerHTML='已存盘。可关闭此页面。';return}
  show(data)

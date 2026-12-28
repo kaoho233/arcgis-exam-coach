@@ -3,11 +3,13 @@
 <Name>上机考试教练</Name>
 <AddInID>{18523F84-36F2-4B82-9605-73A7821C5102}</AddInID>
 <Description>离线实操抽题、模拟考与成果检查</Description>
-<Version>1.0</Version><Image>Images\Coach.png</Image><Author>GIS Lab</Author><Company>GIS Lab</Company><Date>12/24/2026</Date>
+<Version>2.0</Version><Image>Images\Coach.png</Image><Author>GIS Lab</Author><Company>GIS Lab</Company><Date>12/24/2026</Date>
 <Targets><Target name="Desktop" version="10.8" /></Targets>
 <AddIn language="PYTHON" library="ExamCoach_addin.py" namespace="ExamCoach_addin">
 <ArcMap><Commands>
 <Button id="GISLab_ExamCoach_Button" class="CoachButton" caption="抽题与检查成果" category="上机考试教练" image="Images\Coach.png" message="打开本机实操训练面板" tip="抽题与检查成果" onDemand="true"/>
+<Button id="GISLab_Guided" class="GuideButton" caption="实机带练" category="上机考试教练" image="Images\Coach.png" message="逐步练习 ArcMap" tip="实机带练" onDemand="true"/>
+<Button id="GISLab_Step" class="StepButton" caption="打开本步工具" category="上机考试教练" image="Images\Coach.png" message="从实机带练定位当前步骤" tip="打开本步工具" onDemand="true"/>
 </Commands><Toolbars>
-<Toolbar id="GISLab_ExamCoach_Toolbar" caption="上机考试教练" showInitially="true"><Items><Button refID="GISLab_ExamCoach_Button"/></Items></Toolbar>
+<Toolbar id="GISLab_ExamCoach_Toolbar" caption="上机考试教练" showInitially="true"><Items><Button refID="GISLab_ExamCoach_Button"/><Button refID="GISLab_Guided"/><Button refID="GISLab_Step"/></Items></Toolbar>
 </Toolbars></ArcMap></AddIn></ESRI.Configuration>

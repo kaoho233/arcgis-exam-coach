@@ -1,11 +1,11 @@
 # coding:utf-8
 import os,subprocess,sys,arcpy
-ROOT=r'E:\deepseek-harness\default-workspace\exam_coach'
+ROOT=os.path.dirname(os.path.abspath(__file__))
 class Toolbox(object):
     def __init__(self):
         self.label=u'\u4e0a\u673a\u8003\u8bd5\u6559\u7ec3'
         self.alias='examcoach'
-        self.tools=[OpenCoach,CheckOutput]
+        self.tools=[OpenCoach,CheckOutput,Guide]
 class OpenCoach(object):
     def __init__(self):
         self.label=u'01 \u62bd\u9898\u4e0e\u6a21\u62df\u8003'
@@ -39,4 +39,11 @@ class CheckOutput(object):
             messages.addMessage((u'\u901a\u8fc7' if r['passed'] else u'\u672a\u901a\u8fc7')+u' %d / 100'%r['score'])
             for v in r['diff']:messages.addWarningMessage(v)
         finally:sys.path.pop(0)
-
+class Guide(OpenCoach):
+    def __init__(self):
+        self.label=u'03 ArcMap \u5b9e\u673a\u5e26\u7ec3'
+        self.description=u'\u542f\u52a8\u6309\u6b65\u9aa4\u8bb2\u89e3\u7684\u5730\u56fe\u5b9e\u64cd\u8bfe\u7a0b\u3002'
+        self.canRunInBackground=False
+    def execute(self,parameters,messages):
+        subprocess.Popen([r'C:\Python27\ArcGIS10.8\pythonw.exe',os.path.join(ROOT,'panel.py'),'--guide'],cwd=ROOT)
+        messages.addMessage(u'\u8bf7\u5728\u8bfe\u7a0b\u4e2d\u6253\u5f00\u672c\u8282\u5730\u56fe\u3002')
