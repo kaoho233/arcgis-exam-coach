@@ -70,7 +70,7 @@ const lead = {
   ${q.id==='q14'||q.id==='q16'||q.id==='q02'?this.pathRow('输入',src):''}
   <details class="paths"><summary>数据、目录与打开方法</summary>
   ${this.pathRow('输入副本',src)}${this.pathRow('交付目录',folder)}
-  <p>双击「开始实机带练.bat」启动本机服务。按 Ctrl+S 可保存本节地图。点上方按钮后切换到 ArcMap，在「窗口 → 搜索」里找工具。建议用 Win + ← 和 Win + → 把地图和讲解并排。</p>
+  <p>双击「打开网页带练.bat」启动本机服务。按 Ctrl+S 可保存本节地图。点上方按钮后切换到 ArcMap，在「窗口 → 搜索」里找工具。建议用 Win + ← 和 Win + → 把地图和讲解并排。</p>
   <p>切换课程前先保存地图并关闭上一份练习文档。打开现有地图不会重置文件，重做前请先归档旧成果。</p></details>
   <div id="guideMsg" role="status" aria-live="polite">${this.message()}</div>
   <div class="actions">${b('← 上一步','prev','',i===0)}${s.file&&!last&&db[q.id]&&db[q.id].check[s.file]?b('检查本步成果','part','minor'):''}
@@ -87,7 +87,7 @@ const lead = {
  },
  async api(op){
   const id=this.current().id,num=this.index(),route=await session();
-  if(!/^\/practice-[a-f0-9]{32}$/.test(route||''))throw Error('请双击项目里的「开始实机带练.bat」，然后重试。');
+  if(!/^\/practice-[a-f0-9]{32}$/.test(route||''))throw Error('请双击项目里的「打开网页带练.bat」，然后重试。');
   const response=await fetch('http://127.0.0.1:49718'+route,{method:'POST',body:op==='panel'?'guide:panel':'guide:'+op+':'+id+':'+num,credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(150000)});
   if(!response.ok)throw Error('教练版本不匹配或会话失效，请关闭旧服务并重新启动带练。');
   let data=await response.json();
@@ -132,7 +132,7 @@ const lead = {
       save()
      }
     }
-   }catch(e){this.status=e.name==='TypeError'||e.name==='TimeoutError'||e.message.includes('教练状态')?'教练暂未连接。请双击「开始实机带练.bat」后重试，或检查本地服务是否已关闭。':e.message}
+   }catch(e){this.status=e.name==='TypeError'||e.name==='TimeoutError'||e.message.includes('教练状态')?'教练暂未连接。请双击「打开网页带练.bat」后重试，或检查本地服务是否已关闭。':e.message}
    finally{this.busy=false;this.redraw()}
    return
   }

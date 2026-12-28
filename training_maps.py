@@ -1,6 +1,6 @@
 # coding:utf-8
 from __future__ import unicode_literals
-import os,sys,json,subprocess
+import os,sys,json,subprocess,uuid
 from os.path import join,dirname,isfile,abspath,normpath
 import arcpy as ar
 from arcpy import mapping as mp
@@ -42,10 +42,12 @@ def create(qid,base):
         desc=ar.Describe(src)
         if i==0 and desc.spatialReference.name!='Unknown':
             df.spatialReference=desc.spatialReference
+        # Several attempts at the same exercise can share this ArcPy process.
+        layer_id='training_%s_%d_%s'%(qid,i,uuid.uuid4().hex[:10])
         if desc.dataType=='RasterDataset':
-            obj=ar.MakeRasterLayer_management(src,'training_%s_%d'%(qid,i)).getOutput(0)
+            obj=ar.MakeRasterLayer_management(src,layer_id).getOutput(0)
         else:
-            obj=ar.MakeFeatureLayer_management(src,'training_%s_%d'%(qid,i)).getOutput(0)
+            obj=ar.MakeFeatureLayer_management(src,layer_id).getOutput(0)
         obj.name=desc.baseName
         mp.AddLayer(df,obj,'BOTTOM')
         if i==0:

@@ -91,7 +91,7 @@ function render(){
  if(page==='home')return home();
  if(page==='quiz')return quiz();
  if(page==='result')return results();
- if(page==='exam')return `<div class="hero">${terrain()}<small>60 分钟　/　100 分</small><h1>模拟考场</h1><p>每章各抽一题选择和一题排序或定位，另抽两题。共 20 个主题，每题 5 分。可回看修改，到时自动交卷。</p><p>关闭页面仍计时。</p>${b('开始考试','begin')}</div><article><h2>ArcMap 实操模拟考</h2><p>随机 3 题，60 分钟。每题在全新的目录中打开地图、做完并提交一次。点下方按钮进入教练，再点「实操模拟考」开始计时。</p>${b('打开实操考场 ↗','realexam','primary')}<p class="muted" id="examConnection" role="status">请先运行「开始实机带练.bat」。</p></article>`;
+ if(page==='exam')return `<div class="hero">${terrain()}<small>60 分钟　/　100 分</small><h1>模拟考场</h1><p>每章各抽一题选择和一题排序或定位，另抽两题。共 20 个主题，每题 5 分。可回看修改，到时自动交卷。</p><p>关闭页面仍计时。</p>${b('开始考试','begin')}</div><article><h2>ArcMap 实操模拟考</h2><p>随机 3 题，60 分钟。每题在全新的目录中打开地图、做完并提交一次。点下方按钮进入教练，再点「实操模拟考」开始计时。</p>${b('打开实操考场 ↗','realexam','primary')}<p class="muted" id="examConnection" role="status">请先运行「打开网页带练.bat」。</p></article>`;
  if(page==='cards'||page==='quick')return '<h2>'+(page==='quick'?'考前速查 · '+BANK.filter(x=>x.quick).length+' 条':names[arg]+' · 知识卡')+'</h2><input id="search" placeholder="搜索工具、参数或易错点"><div id="cards">'+cards()+'</div>';
  if(page==='report')return reportPanel();
  if(page==='lab')return labPage();
@@ -113,7 +113,7 @@ document.addEventListener('click',e=>{
  switch(k){
  case 'realexam':{
   const note=$('#examConnection');z.disabled=true;
-  lead.api('panel').then(()=>note.textContent='已请求打开本机教练，若有未完成的训练会先恢复。').catch(()=>note.textContent='请先运行「开始实机带练.bat」，再打开考场。').finally(()=>z.disabled=false);
+  lead.api('panel').then(()=>note.textContent='已请求打开本机教练，若有未完成的训练会先恢复。').catch(()=>note.textContent='请先运行「打开网页带练.bat」，再打开考场。').finally(()=>z.disabled=false);
   return
  }
  case 'guideq':{
@@ -193,7 +193,7 @@ function practical(a,q){
  let trouble=a.inspect&&!a.inspect.passed;
  return `<div class="note">${q.minutes} 分钟参考用时 · 请按指定名称保存，确认当前目录中没有旧成果。</div>
  <div class="flex">${b('逐步带练','guideq:'+q.id,'primary')}${b('ArcPy 检查成果','autograde')}${b('我做好了 · 自评','ready')}${b('放弃并看解析','self:n','link')}</div>
- <p id="gradeStatus" aria-live="polite" class="muted">运行“开始实机带练.bat”后，可用 ArcMap 打开地图并检查上方目录。通过后记分，失败可修改后再查。</p>
+ <p id="gradeStatus" aria-live="polite" class="muted">运行“打开网页带练.bat”后，可用 ArcMap 打开地图并检查上方目录。通过后记分，失败可修改后再查。</p>
  ${trouble?`<div class="issues"><b>上次未通过 · ${esc(a.inspect.time)}</b><ul>${a.inspect.diff.map(v=>'<li>'+esc(v)+'</li>').join('')}</ul><b>复查建议</b><p>${esc(a.inspect.diff.some(x=>x.includes('缺少成果'))?'先在目录窗口中刷新输出文件夹，核对扩展名和 GDB 内层级。':q.pitfalls.join(' '))}</p></div>`:''}`
 }
 function due(){
